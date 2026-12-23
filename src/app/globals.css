@@ -292,6 +292,16 @@
   }
 }
 
+/* The small burst where someone clicks (components/motion/pop.ts). */
+.click-pop {
+  position: fixed;
+  z-index: 70;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
 /* Toggles and round buttons. Set the resting colours with bg-* and text-*. */
 @utility press {
   transition:
@@ -457,7 +467,7 @@
 }
 
 .site-float {
-  border: 2px solid var(--color-lime);
+  border: 1px solid rgb(208 214 81 / 0.4);
   transition:
     border-color 0.3s,
     scale 0.35s var(--ease-spring);

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { scroller } from "@/lib/scroller";
 import { followScroll } from "./engine";
+import { popOnClick } from "./pop";
 
 declare global {
   interface Window {
@@ -12,7 +13,7 @@ declare global {
   }
 }
 
-/** Starts what runs on every page: scroll listener, ticker, smooth wheel. The reveals are in engine.ts. */
+/** Starts what runs on every page: scroll listener, ticker, smooth wheel, click sparks. The reveals are in engine.ts. */
 export function Motion() {
   const pathname = usePathname();
 
@@ -21,6 +22,7 @@ export function Motion() {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stopTicker = calm ? undefined : steerTicker();
     const stopSmooth = calm ? undefined : smoothWheel();
+    const stopPops = calm ? undefined : popOnClick();
     const stopSettling = settle();
     const stopFollowing = followScroll();
     return () => {
@@ -28,6 +30,7 @@ export function Motion() {
       stopSettling();
       stopTicker?.();
       stopSmooth?.();
+      stopPops?.();
     };
   }, []);
 

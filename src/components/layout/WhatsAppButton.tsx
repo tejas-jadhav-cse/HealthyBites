@@ -3,7 +3,7 @@ import type { SiteSettings } from "@/content/types";
 import type { Dictionary } from "@/i18n";
 import { whatsappUrl } from "@/lib/order";
 
-/** Bottom right on every page. Its ring is lime on dark sections and gone on light ones. */
+/** Bottom right on every page. Small and quiet: a hairline ring on dark sections, none on light ones. */
 export function WhatsAppButton({ t, settings }: { t: Dictionary; settings: SiteSettings }) {
   return (
     <TrackedLink
@@ -11,9 +11,9 @@ export function WhatsAppButton({ t, settings }: { t: Dictionary; settings: SiteS
       props={{ channel: "whatsapp-button" }}
       href={settings.whatsapp ? whatsappUrl(settings.whatsapp) : "#order"}
       aria-label={t.order.float}
-      className="site-float fixed right-4 bottom-4 z-30 grid size-15 place-items-center rounded-full bg-night text-lime hover:scale-110 active:scale-90 md:right-[2vw] md:bottom-[2vw]"
+      className="site-float fixed right-4 bottom-4 z-30 grid size-12 place-items-center rounded-full bg-night text-lime hover:scale-110 active:scale-90 md:right-[2vw] md:bottom-[2vw]"
     >
-      <WhatsAppIcon className="size-8" />
+      <WhatsAppIcon className="size-6" />
     </TrackedLink>
   );
 }
