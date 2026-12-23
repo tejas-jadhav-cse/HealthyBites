@@ -35,7 +35,15 @@ export function pageMetadata({
         "x-default": path,
       },
     },
-    openGraph: { title, description, url, siteName: "Healthy Bites", type: "website" },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Healthy Bites",
+      type: "website",
+      // Next.js only adds the picture to the homepage by itself, so every page names it.
+      images: [{ url: "/en/opengraph-image", width: 1200, height: 630, alt: "Healthy Bites. Chaap straight off the tandoor." }],
+    },
   };
 }
 
