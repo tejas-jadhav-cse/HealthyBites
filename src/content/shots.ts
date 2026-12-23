@@ -1,0 +1,58 @@
+/**
+ * Every photo and video on the site. A shot without a file shows as a flat green block
+ * with its name on it. To fill one: put the file in public/media and set `src`.
+ * Only real photos and video of Healthy Bites: no stock, no AI images.
+ */
+export type Shot = {
+  /** What to shoot; printed on the placeholder. */
+  label: string;
+  kind: "photo" | "video";
+  /** "/media/hero.mp4" or "/media/plate.jpg" */
+  src: string | null;
+  /** Still frame for a video, shown until it plays. */
+  poster?: string;
+  /** What the picture shows, for people who cannot see it. */
+  alt?: string;
+};
+
+const photo = (label: string): Shot => ({ label, kind: "photo", src: null });
+const video = (label: string): Shot => ({ label, kind: "video", src: null });
+
+export const shots = {
+  hero: video("Hero video: chaap on tandoor, 10 s loop"),
+  team: [
+    video("Team video 1: at the tandoor, upright, 8 s"),
+    video("Team video 2: brushing on marinade, upright, 8 s"),
+    video("Team video 3: plating up, upright, 8 s"),
+    video("Team video 4: at the counter, upright, 8 s"),
+  ],
+  customers: Array.from({ length: 9 }, (_, i) => photo(`Customer photo ${i + 1}: eating or holding chaap`)),
+  menu: photo("Menu photo: a table full of plates, from above"),
+  plates: [
+    photo("Plate photo: malai chaap"),
+    photo("Plate photo: tandoori chaap"),
+    photo("Plate photo: a wrap, cut open"),
+    photo("Plate photo: paneer tikka"),
+    photo("Plate photo: the first bite"),
+    photo("Plate photo: rumali roti and chutney"),
+    photo("Plate photo: stuff chaap, cut open"),
+  ],
+  outlets: photo("Outlets photo: shop front at night"),
+  partner: photo("Partner photo: owner behind the counter"),
+  story: photo("Story photo: the first tandoor or the family"),
+  storyWork: [
+    photo("Kitchen photo: winding soya on the stick"),
+    photo("Kitchen photo: sticks in the marinade"),
+    photo("Kitchen photo: sticks in the tandoor"),
+  ],
+};
+
+/** The owner's own logo. A new file goes in public/media; never a redrawn one. */
+export const logo = {
+  src: "/media/logo.png",
+  width: 1495,
+  height: 766,
+};
+
+/** Cut-outs on the menu cards, by "flavour/format": { "malai/chaap": "/media/malai-chaap.png" }. */
+export const cutouts: Record<string, string> = {};

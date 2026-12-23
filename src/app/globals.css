@@ -1,0 +1,672 @@
+@import "tailwindcss";
+
+/* Everyday words in our code that Tailwind would turn into unused shadow and filter rules. */
+@source not inline("{ring,shadow,filter,blur,transform}");
+
+/* ------------------------------------------------------------------ tokens */
+
+@theme {
+  /* Green leads. These eight and nothing else. */
+  --color-*: initial;
+  --color-night: #0f2a1a; /* main background */
+  --color-lime: #d0d651; /* second background, headlines on dark, menu panel */
+  --color-cream: #f8eedb; /* reading pages, headlines on photos */
+  --color-white: #ffffff; /* product cards only */
+  --color-yellow: #fac73c; /* sticker buttons, names, embers */
+  --color-maroon: #782229; /* text on yellow stickers */
+  --color-forest: #205c37; /* ticker, footer bar, photo spots */
+  --color-chilli: #e6473c; /* the dot on the "spicy" tag only */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --shadow-*: initial;
+  --radius-*: initial;
+  --radius-card: 2rem;
+  --radius-small: 1.25rem;
+  --radius-icon: 0.75rem;
+
+  --font-display: var(--font-bowlby), var(--font-anek, "Bowlby Stand-in"), "Bowlby Stand-in", sans-serif;
+  --font-sub: "Anton Rupee", var(--font-anton), var(--font-anek, Impact), Impact, sans-serif;
+  --font-body: var(--font-satoshi), "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+
+  /* Anton sizes. The Bowlby sizes are in the "title" block below. */
+  --text-sub1: clamp(2.125rem, 3.85vw, 4.5rem);
+  --text-sub2: clamp(1.5rem, 2.27vw, 2.625rem);
+  --text-sub3: clamp(1.25rem, 1.7vw, 1.875rem);
+  --text-body: clamp(1rem, 1.1vw, 1.3rem);
+  --text-label: 0.8125rem;
+
+  /* One twelfth of the page on desktop, 20 px on a phone. */
+  --spacing-gutter: 1.25rem;
+  --spacing-section: clamp(5rem, 11vw, 11rem);
+
+  /* The curves everything moves on. */
+  --ease-swing: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-out4: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-glide: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-spring: linear(0, 0.13 6%, 0.5 14%, 0.83 22%, 1.02 29%, 1.09 37%, 1.092 44%, 1.045 56%, 1.006 70%, 0.996 82%, 1);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --spacing-gutter: clamp(2.5rem, 8.333vw, 12rem);
+  }
+}
+
+/* The rupee sign, fetched only where a price shows. */
+@font-face {
+  font-family: "Anton Rupee";
+  src: url("../assets/anton-rupee.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+
+/* Arial Black set to the width of Bowlby capitals, so nothing jumps when it loads. */
+@font-face {
+  font-family: "Bowlby Stand-in";
+  src: local("Arial Black"), local("Arial-Black"), local("Arial Bold"), local("Roboto Black");
+  size-adjust: 97%;
+  ascent-override: 114.6%;
+  descent-override: 46.9%;
+  line-gap-override: 0%;
+}
+
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  html {
+    background: var(--color-night);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 7rem;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.35;
+    color: var(--color-cream);
+    background: var(--color-night);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Headlines measure themselves against this, so a scrollbar is never counted as room. */
+  main {
+    container-type: inline-size;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  label:has(input) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-maroon);
+  }
+}
+
+/* -------------------------------------------------------------------- type */
+
+/* A big headline. --size is what it wants to be; --len is the width of its longest line in ems,
+   worked out on the server, so no line ever runs off a phone. See components/ui/Title.tsx. */
+.title {
+  font-family: var(--font-display);
+  /* A property of its own: the CSS minifier drops brackets around a var() fallback, and with them the sum. */
+  --room: calc(100cqw - 2.5rem);
+  font-size: min(var(--size), var(--room) / var(--len));
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.title-hero {
+  --size: clamp(2.5rem, 11vw, 4.5rem);
+}
+.title-award {
+  --size: clamp(3.5rem, 15.5vw, 6.5rem);
+}
+.title-huge {
+  --size: clamp(2.75rem, 12.8vw, 5.5rem);
+}
+.title-big {
+  --size: clamp(2.25rem, 9.6vw, 4rem);
+}
+.title-mid {
+  --size: clamp(2rem, 8.3vw, 3.25rem);
+}
+
+@media (min-width: 48rem) {
+  .title-hero {
+    --room: min(80vw, 100cqw - 2.5rem);
+    --size: clamp(4.5rem, 9.03vw, 13rem);
+  }
+  .title-award {
+    --size: clamp(6rem, 12vw, 17rem);
+  }
+  .title-huge {
+    --size: clamp(4.5rem, 7.4vw, 11rem);
+  }
+  .title-big {
+    --size: clamp(3rem, 5.4vw, 8rem);
+  }
+  .title-mid {
+    --size: clamp(2.25rem, 3.6vw, 5.25rem);
+  }
+}
+
+/* Each line sits in a window it can rise into. The padding makes room for commas and matras. */
+.mask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.07em 0.1em;
+  margin-block: -0.07em -0.1em;
+}
+
+.line {
+  display: block;
+}
+
+.sub {
+  font-family: var(--font-sub);
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+:lang(mr),
+:lang(hi) {
+  .title {
+    line-height: 1.12;
+  }
+  .sub {
+    line-height: 1.25;
+  }
+  .mask {
+    padding-block: 0.12em 0.2em;
+    margin-block: -0.12em -0.2em;
+  }
+}
+
+@utility label {
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------- parts */
+
+/* The button of the site: a tilted yellow label. Points swing it the other way, blow it up a little
+   and throw sparks off two corners; a press pushes it in. */
+.sticker {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5em 0.78em 0.52em;
+  rotate: var(--turn, -5.2deg);
+  background: var(--color-yellow);
+  color: var(--color-maroon);
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 2.06vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    rotate 0.525s var(--ease-swing),
+    scale 0.525s var(--ease-swing);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sticker-big {
+  font-size: clamp(1.375rem, 2.43vw, 2.875rem);
+}
+.sticker-small {
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
+  padding: 0.72em 0.9em;
+}
+
+.sticker:active {
+  scale: 0.94;
+  transition-duration: 0.12s;
+}
+
+.spark {
+  position: absolute;
+  width: 1.5em;
+  height: 1.7em;
+  color: var(--spark, var(--color-yellow));
+  pointer-events: none;
+}
+
+.spark polygon {
+  scale: 0;
+  transform-box: fill-box;
+  transition: scale 0.35s var(--ease-swing);
+}
+
+.spark-a {
+  right: 100%;
+  bottom: 62%;
+}
+.spark-a polygon {
+  transform-origin: 100% 100%;
+}
+.spark-b {
+  left: 100%;
+  top: 62%;
+}
+.spark-b polygon {
+  transform-origin: 0 0;
+}
+
+/* Sparks that are always there, beside a heading. */
+.spark-on polygon {
+  scale: 1;
+}
+
+@media (hover: hover) {
+  .sticker:hover:not(:active) {
+    rotate: calc(var(--turn, -5.2deg) + var(--swing, 7deg));
+    scale: 1.1;
+  }
+  .sticker:hover .spark polygon {
+    scale: 1;
+  }
+}
+
+/* Toggles and round buttons. Set the resting colours with bg-* and text-*. */
+@utility press {
+  transition:
+    background-color 0.25s var(--ease-glide),
+    color 0.25s var(--ease-glide),
+    scale 0.35s var(--ease-spring),
+    rotate 0.4s var(--ease-swing);
+  -webkit-tap-highlight-color: transparent;
+  &:active {
+    scale: 0.92;
+  }
+  @media (hover: hover) {
+    &:hover:not(:active) {
+      scale: 1.06;
+    }
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+  font-weight: 700;
+  @apply press;
+}
+
+/* A word that rolls away under the cursor and is followed by itself. */
+.roll {
+  display: block;
+  height: 1.2em;
+  overflow: clip;
+  line-height: 1.2;
+}
+.roll > span {
+  display: block;
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  :hover > .roll > span {
+    translate: 0 -100%;
+  }
+}
+
+/* A link with a cream slab that wipes in behind it. */
+.slab {
+  position: relative;
+  isolation: isolate;
+}
+.slab::before {
+  content: "";
+  position: absolute;
+  inset: 0.1em -0.2em 0.16em;
+  z-index: -1;
+  background: var(--color-cream);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.525s var(--ease-swing);
+}
+.slab:focus-visible::before,
+.slab[aria-current="page"]::before {
+  scale: 1 1;
+}
+@media (hover: hover) {
+  .slab:hover::before {
+    scale: 1 1;
+  }
+}
+
+/* ------------------------------------------------------------------ header */
+
+.site-ticker {
+  view-transition-name: site-ticker;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+.site-float {
+  view-transition-name: site-float;
+}
+.site-panel {
+  view-transition-name: site-panel;
+}
+
+.bar-left,
+.bar-right {
+  transition: translate 0.46s var(--ease-glide);
+}
+.site-header[data-away]:not(:focus-within) .bar-left {
+  translate: -160% 0;
+}
+.site-header[data-away]:not(:focus-within) .bar-right {
+  translate: 130% 0;
+}
+
+.burger {
+  display: grid;
+  gap: 5px;
+  width: 1.6rem;
+}
+.burger span {
+  height: 3px;
+  background: currentColor;
+  transition:
+    translate 0.32s var(--ease-glide),
+    rotate 0.32s var(--ease-glide),
+    scale 0.25s var(--ease-glide);
+}
+@media (hover: hover) {
+  :hover > .burger span:nth-child(1) {
+    scale: 0.6 1;
+    translate: 20% 0;
+  }
+  :hover > .burger span:nth-child(3) {
+    scale: 0.6 1;
+    translate: -20% 0;
+  }
+}
+[aria-expanded="true"] > .burger span:nth-child(1) {
+  translate: 0 8px;
+  rotate: 45deg;
+  scale: 1;
+}
+[aria-expanded="true"] > .burger span:nth-child(2) {
+  scale: 0 1;
+}
+[aria-expanded="true"] > .burger span:nth-child(3) {
+  translate: 0 -8px;
+  rotate: -45deg;
+  scale: 1;
+}
+
+.site-panel {
+  border-radius: 0 0 clamp(2.5rem, 7.7vw, 9rem) clamp(2.5rem, 7.7vw, 9rem);
+  translate: 0 -101%;
+  visibility: hidden;
+  transition:
+    translate 0.6s var(--ease-swing),
+    visibility 0s 0.6s;
+}
+.site-panel[data-open] {
+  translate: 0 0;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* The page behind the menu goes soft and a little darker. */
+.site-veil {
+  opacity: 0;
+  visibility: hidden;
+  background: rgb(15 42 26 / 0.25);
+  backdrop-filter: blur(5px);
+  transition:
+    opacity 0.6s var(--ease-swing),
+    visibility 0s 0.6s;
+}
+.site-veil[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.site-float {
+  border: 2px solid var(--color-lime);
+  transition:
+    border-color 0.3s,
+    scale 0.35s var(--ease-spring);
+}
+/* On light sections the dark circle stands on its own. */
+.site-float[data-light] {
+  border-color: var(--color-night);
+}
+
+/* ------------------------------------------------------------------ reveals */
+/* components/motion/Motion.tsx sets data-in once, as an element scrolls into view. */
+
+.js [data-reveal="title"] .line {
+  translate: 0 115%;
+}
+.js [data-reveal="title"][data-in] .line {
+  translate: 0 0;
+  transition: translate 0.6s var(--ease-out4) calc(var(--i, 0) * 0.1s);
+}
+/* First screen: no waiting for scripts. */
+.js [data-reveal="now"] .line {
+  animation: line-up 0.7s var(--ease-out4) calc(var(--i, 0) * 0.1s + 0.1s) both;
+}
+
+.js [data-reveal="text"]:not([data-in]) {
+  opacity: 0;
+}
+.js [data-reveal="text"] .text-line {
+  display: block;
+  animation: text-up 0.6s var(--ease-out4) calc(var(--i, 0) * 0.05s) both;
+}
+
+.js [data-reveal="pop"] {
+  opacity: 0;
+  scale: 1.12;
+}
+.js [data-reveal="pop"][data-in] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.45s var(--ease-out4) var(--wait, 0.15s),
+    scale 0.6s var(--ease-swing) var(--wait, 0.15s);
+}
+
+.js [data-reveal="zig"] {
+  scale: 0;
+  rotate: -14deg;
+}
+.js [data-reveal="zig"][data-in] {
+  scale: 1;
+  rotate: 0deg;
+  transition:
+    scale 0.75s var(--ease-spring) var(--wait, 0.2s),
+    rotate 0.75s var(--ease-spring) var(--wait, 0.2s);
+}
+
+.js [data-reveal="up"] {
+  opacity: 0;
+  translate: 0 4rem;
+}
+.js [data-reveal="up"][data-in] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.5s var(--ease-out4) var(--wait, 0s),
+    translate 0.8s var(--ease-out4) var(--wait, 0s);
+}
+
+.js [data-reveal="spikes"] svg {
+  scale: 1 0.3;
+}
+.js [data-reveal="spikes"][data-in] svg {
+  scale: 1 1;
+  transition: scale 0.9s var(--ease-spring);
+}
+
+@keyframes line-up {
+  from {
+    translate: 0 115%;
+  }
+}
+@keyframes text-up {
+  from {
+    opacity: 0;
+    translate: 0 1.2em;
+  }
+}
+
+/* Below the fold: drawn when the reader comes near, or all of it once the page has been quiet a while. */
+.later {
+  margin-top: -1px;
+}
+.js:not(.settled) .later {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+}
+
+/* ------------------------------------------------------------- moving parts */
+
+.ticker-track {
+  animation: ticker 30s linear infinite;
+  will-change: transform;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --p runs from 0 to 1 while the element crosses the screen (Motion.tsx). */
+.hero-drift {
+  translate: 0 calc(var(--p, 0) * 20%);
+}
+
+.coin {
+  transform-style: preserve-3d;
+  transform: rotateX(6deg) rotateY(calc((var(--p, 0.5) - 0.5) * 620deg));
+}
+.coin > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* Team portraits: the one you point at grows, the others make room. */
+.crew-card {
+  transition: scale 0.75s var(--ease-spring);
+}
+.crew-slide {
+  translate: calc(var(--shift, 0) * 1%) 0;
+  transition: translate 0.75s var(--ease-spring);
+}
+.crew-sound {
+  transition:
+    opacity 0.3s var(--ease-swing),
+    scale 0.3s var(--ease-swing);
+}
+@media (hover: hover) and (min-width: 48rem) {
+  .crew-card[data-on] {
+    scale: 1.1;
+    z-index: 9;
+  }
+  .crew-card:not([data-on]) .crew-sound {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* ------------------------------------------------------------- page changes */
+
+::view-transition {
+  background: var(--color-night);
+  pointer-events: none;
+}
+::view-transition-group(site-ticker),
+::view-transition-group(site-header),
+::view-transition-group(site-panel),
+::view-transition-group(site-float) {
+  z-index: 10;
+  animation: none;
+}
+::view-transition-group(site-panel) {
+  z-index: 9;
+}
+::view-transition-old(.page-out) {
+  animation: page-out 0.35s var(--ease-swing) both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in 0.45s var(--ease-out4) 0.3s both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------- calm version */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js [data-reveal],
+  .js [data-reveal] .line,
+  .js [data-reveal] svg {
+    opacity: 1 !important;
+    scale: 1 !important;
+    rotate: none;
+    translate: none !important;
+  }
+
+  .hero-drift {
+    translate: none;
+  }
+  .coin {
+    transform: none;
+  }
+  .sticker:hover {
+    rotate: var(--turn, -5.2deg) !important;
+  }
+}
