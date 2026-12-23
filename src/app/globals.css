@@ -467,6 +467,37 @@
   border-color: var(--color-night);
 }
 
+/* --------------------------------------------------------------- scrollbar */
+/* The browser's own bar, slim and rounded, for a mouse or trackpad. Touch screens keep theirs. */
+
+@media (hover: hover) and (pointer: fine) {
+  html::-webkit-scrollbar {
+    width: 12px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--color-night);
+  }
+  /* The clear border leaves a 6px bar with air on both sides. */
+  html::-webkit-scrollbar-thumb {
+    min-height: 3.5rem;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--color-lime) padding-box;
+  }
+  html::-webkit-scrollbar-thumb:hover,
+  html::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-yellow);
+  }
+
+  /* Firefox. Kept away from Chrome, where these would switch off the rules above. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-lime) var(--color-night);
+    }
+  }
+}
+
 /* ------------------------------------------------------------------ reveals */
 /* components/motion/Motion.tsx sets data-in once, as an element scrolls into view. */
 
