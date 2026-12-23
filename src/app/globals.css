@@ -613,6 +613,47 @@
   translate: 0 calc(var(--p, 0) * 20%);
 }
 
+/* The wheel of plates on the menu page (components/menu/PlateWheel.tsx). --r is its radius. Its top half
+   rises over the hero. On a phone the price board starts under it, on a wide screen beside it. */
+.wheel-room {
+  --r: 42vw;
+  padding-top: calc(var(--r) * 1.85);
+}
+.plate-wheel {
+  position: absolute;
+  z-index: 0; /* keeps the plates behind the price cards */
+  top: calc(var(--r) * 0.75);
+  right: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.plate-wheel > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  will-change: transform;
+}
+@media (min-width: 48rem) {
+  .wheel-room {
+    --r: min(23vw, 22rem);
+    padding-top: clamp(2.5rem, 4vw, 5rem);
+  }
+  .plate-wheel {
+    top: calc(var(--r) * 0.57);
+  }
+}
+
+.garnish-long {
+  container: garnish / size;
+}
+@container garnish (height < 34rem) {
+  .garnish-long > :nth-child(n + 3) {
+    display: none;
+  }
+}
+
 .hero-shade {
   background:
     radial-gradient(75% 42% at 50% 56%, rgb(15 42 26 / 0.72), rgb(15 42 26 / 0.5) 50%, transparent),
