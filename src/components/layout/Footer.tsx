@@ -2,14 +2,17 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { InstagramIcon } from "@/components/home/Social";
 import { SignsIn } from "@/components/motion/SignsIn";
-import { Spikes } from "@/components/ui/Shapes";
+import { Ember, Spikes } from "@/components/ui/Shapes";
 import type { Locale, SiteContent } from "@/content/types";
 import { type Dictionary, localePath } from "@/i18n";
 import { instagramUrl, whatsappUrl } from "@/lib/order";
 import { isLive } from "@/lib/seo";
 import { WhatsAppButton, WhatsAppIcon } from "./WhatsAppButton";
 
-/** Lime flames with the logo in them, then one thin green bar. Every page ends on cream just above. */
+/**
+ * Lime flames with the logo in them, then one thin green bar. Every page ends on cream just above.
+ * As it scrolls in, each layer (.depth) comes up from its own depth: the further back, the further it rises.
+ */
 export function Footer({ locale, t, content }: { locale: Locale; t: Dictionary; content: SiteContent }) {
   const { instagram, fssai, whatsapp } = content.settings;
   const links = [
@@ -23,11 +26,26 @@ export function Footer({ locale, t, content }: { locale: Locale; t: Dictionary; 
   return (
     <footer className="-mt-px">
       <SignsIn>
-        <div data-light className="bg-cream text-night">
-        <Spikes cut={1} className="text-lime" />
-        <div className="grid justify-items-center bg-lime px-gutter pt-2 pb-10 md:-mt-[2vw] md:pb-[2.4vw]">
-          <Logo sizes="(min-width: 48rem) 260px, 220px" className="relative w-[clamp(12rem,16vw,20rem)]" />
-        </div>
+        <div data-light data-progress="enter" className="relative isolate bg-cream text-night">
+          <div className="relative">
+            <div className="depth absolute inset-x-0 bottom-[45%] -z-1 after:absolute after:inset-x-0 after:top-full after:h-1/2 after:bg-forest" style={{ "--sink": "clamp(8rem, 17vw, 19rem)" } as React.CSSProperties}>
+              <Spikes className="text-forest" />
+            </div>
+            <div className="depth absolute inset-x-0 bottom-[22%] -z-1 -scale-x-100 after:absolute after:inset-x-0 after:top-full after:h-1/4 after:bg-yellow" style={{ "--sink": "clamp(4.5rem, 9vw, 10rem)" } as React.CSSProperties}>
+              <Spikes cut={1} className="text-yellow" />
+            </div>
+            <Spikes cut={1} className="text-lime" />
+          </div>
+          <div className="relative grid justify-items-center overflow-y-clip bg-lime px-gutter pt-2 pb-10 md:-mt-[2vw] md:pb-[2.4vw]">
+            {EMBERS.map(([place, depth]) => (
+              <div key={place} className={`depth absolute ${place}`} style={{ "--sink": depth } as React.CSSProperties}>
+                <Ember className="relative! w-full text-forest!" />
+              </div>
+            ))}
+            <div className="depth relative" style={{ "--sink": "clamp(5rem, 8vw, 9rem)" } as React.CSSProperties}>
+              <Logo sizes="(min-width: 48rem) 260px, 220px" className="w-[clamp(12rem,16vw,20rem)]" />
+            </div>
+          </div>
         </div>
       </SignsIn>
       <div className="grid items-center gap-x-8 gap-y-5 bg-forest px-5 pt-5 pb-24 text-sm text-cream md:grid-cols-[1fr_auto_1fr] md:px-[1.6vw] md:py-3">
@@ -80,6 +98,14 @@ export function Footer({ locale, t, content }: { locale: Locale; t: Dictionary; 
     </footer>
   );
 }
+
+/** Embers beside the logo: where each one ends up, and how far below that it starts. */
+const EMBERS = [
+  ["top-[18%] left-[8%] w-5 md:left-[24%] md:w-[1.8vw]", "14rem"],
+  ["top-[52%] left-[17%] w-3 md:left-[31%] md:w-[1.1vw]", "9rem"],
+  ["top-[10%] right-[16%] w-3 md:right-[32%] md:w-[1.1vw]", "18rem"],
+  ["top-[40%] right-[7%] w-6 md:right-[23%] md:w-[2.2vw]", "11rem"],
+] as const;
 
 /** The vegetarian mark: a square with a dot, in our own green. */
 export function VegMark({ className = "size-7 shrink-0" }: { className?: string }) {

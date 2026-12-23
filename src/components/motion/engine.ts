@@ -60,6 +60,13 @@ function raiseLines(element: HTMLElement) {
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
+/** How far along an element is: crossing the whole screen, leaving at the top, or coming in at the bottom. */
+const PROGRESS = {
+  through: (box: DOMRect, height: number) => clamp((height - box.top) / (height + box.height)),
+  exit: (box: DOMRect) => clamp(-box.top / box.height),
+  enter: (box: DOMRect, height: number) => clamp((height - box.top) / box.height),
+};
+
 /** Only what is on the screen gets measured. */
 const onScreen = new Set<HTMLElement>();
 let movers: IntersectionObserver | null = null;
@@ -89,8 +96,7 @@ function update() {
     const box = mover.getBoundingClientRect();
     if (mover.dataset.light !== undefined) light ||= box.top <= y && box.bottom >= y;
     if (!mover.dataset.progress) continue;
-    const p =
-      mover.dataset.progress === "exit" ? clamp(-box.top / box.height) : clamp((height - box.top) / (height + box.height));
+    const p = PROGRESS[mover.dataset.progress as keyof typeof PROGRESS](box, height);
     mover.style.setProperty("--p", p.toFixed(4));
   }
   float?.toggleAttribute("data-light", light);

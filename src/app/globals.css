@@ -603,6 +603,12 @@
   translate: 0 calc(var(--p, 0) * 20%);
 }
 
+/* A layer of the footer: starts --sink below its place and is home once the footer is all in. */
+.depth {
+  translate: 0 calc((1 - var(--p, 1)) * var(--sink));
+  will-change: translate;
+}
+
 .coin {
   transform-style: preserve-3d;
   transform: rotateX(6deg) rotateY(calc((var(--p, 0.5) - 0.5) * 620deg));
@@ -691,7 +697,8 @@
     translate: none !important;
   }
 
-  .hero-drift {
+  .hero-drift,
+  .depth {
     translate: none;
   }
   .coin {
