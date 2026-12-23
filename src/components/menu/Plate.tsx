@@ -13,8 +13,8 @@ export function Plate({
   sizes: string;
   className?: string;
   style?: CSSProperties;
+  loading?: "lazy";
   "data-dish"?: boolean;
-  "data-side"?: boolean;
 }) {
   return (
     <Image

@@ -40,7 +40,9 @@ export function Garnish({ bits, long = false }: { bits: Bit[]; long?: boolean })
   return (
     <div ref={box} aria-hidden="true" className={`pointer-events-none absolute inset-0 ${long ? "garnish-long" : ""}`}>
       {bits.map(({ name, at }) => (
-        <Plate key={at} name={name} sizes="(min-width: 48rem) 7vw, 15vw" className={`absolute h-auto max-w-none will-change-transform ${at}`} />
+        <span key={at} data-toy className={`absolute will-change-transform ${at}`}>
+          <Plate name={name} sizes="(min-width: 48rem) 7vw, 15vw" className="h-auto w-full" />
+        </span>
       ))}
     </div>
   );

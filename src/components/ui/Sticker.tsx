@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { EventName } from "@/lib/analytics";
+import { Roll } from "./Roll";
 import { Spark } from "./Shapes";
 import { TrackedLink } from "./TrackedLink";
 
@@ -30,7 +31,7 @@ export function Sticker({
   const inside = (
     <>
       <Spark side="a" />
-      {children}
+      <Roll>{children}</Roll>
       <Spark side="b" />
     </>
   );

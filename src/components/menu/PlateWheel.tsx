@@ -97,7 +97,9 @@ export function PlateWheel() {
         <circle r="34" className="stroke-lime" strokeWidth="0.8" strokeDasharray="3 2.6" />
       </svg>
       {SIDES.map(({ name, wide }, i) => (
-        <Plate key={name} name={name} data-side sizes="(min-width: 48rem) 9vw, 16vw" style={{ ...box(wide), transform: REST.sides[i] }} />
+        <span key={name} data-side data-toy style={{ ...box(wide), transform: REST.sides[i] }}>
+          <Plate name={name} sizes="(min-width: 48rem) 9vw, 16vw" className="size-full" />
+        </span>
       ))}
       {DISHES.map((name, i) => (
         <Plate key={name} name={name} data-dish sizes="(min-width: 48rem) 21vw, 38vw" style={{ ...box(WIDE), ...REST.dishes[i] }} />

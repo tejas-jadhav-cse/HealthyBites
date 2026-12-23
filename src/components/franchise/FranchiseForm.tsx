@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, type FormEvent, useId, useState } from "react";
+import { Roll } from "@/components/ui/Roll";
 import { Spark } from "@/components/ui/Shapes";
 import type { Dictionary } from "@/i18n";
 import { track } from "@/lib/analytics";
@@ -99,7 +100,7 @@ export function FranchiseForm({ t }: { t: Dictionary }) {
               className="press flex min-h-12 items-center rounded-full bg-lime px-6 font-bold has-checked:bg-night has-checked:text-lime has-focus-visible:outline-3 has-focus-visible:outline-offset-3"
             >
               <input type="radio" name="space" value={value} className="sr-only" />
-              {f[value]}
+              <Roll>{f[value]}</Roll>
             </label>
           ))}
         </div>
@@ -113,7 +114,7 @@ export function FranchiseForm({ t }: { t: Dictionary }) {
       <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="submit" disabled={state === "sending"} className="sticker ml-1 disabled:opacity-60" style={{ "--turn": "-4deg", "--spark": "var(--color-forest)" } as CSSProperties}>
           <Spark side="a" />
-          {state === "sending" ? f.sending : f.send}
+          <Roll>{state === "sending" ? f.sending : f.send}</Roll>
           <Spark side="b" />
         </button>
         <p className="max-w-64 text-sm">{f.privacy}</p>

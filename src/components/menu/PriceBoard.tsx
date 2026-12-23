@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Flavour, FormatSlug, Locale, SiteContent, TasteTag } from "@/content/types";
 import { type Dictionary, fill } from "@/i18n";
 import { flavoursIn, priceFor } from "@/lib/price";
+import { Roll } from "@/components/ui/Roll";
 import { Title } from "@/components/ui/Title";
 import { type Bit, Garnish } from "./Garnish";
 import { PlateWheel } from "./PlateWheel";
@@ -48,10 +49,11 @@ export function PriceBoard({ locale, t, content }: { locale: Locale; t: Dictiona
   return (
     <section data-light className="wheel-room relative isolate -mt-0.5 overflow-x-clip bg-lime px-gutter pb-section text-night">
       <PlateWheel />
-      <div className="relative">
+      {/* Lets the pointer through to the bowls wherever there are no words or buttons. */}
+      <div className="pointer-events-none relative [&_:is(h2,p,ul,fieldset)]:pointer-events-auto">
         <div className="relative">
           <Garnish bits={AROUND_TITLE} />
-          <Title lines={m.title} size="big" className="relative" />
+          <Title lines={m.title} size="big" className="relative w-fit" />
 
           <div className="relative mt-10 grid gap-7 md:mt-14 md:max-w-[64%]">
             <fieldset>
@@ -65,7 +67,7 @@ export function PriceBoard({ locale, t, content }: { locale: Locale; t: Dictiona
                     onClick={() => setBase(slug)}
                     className="sub chip min-h-13! bg-cream px-6! text-[1.25rem] font-normal! text-night aria-pressed:bg-night aria-pressed:text-lime"
                   >
-                    {t.formats[slug]}
+                    <Roll>{t.formats[slug]}</Roll>
                   </button>
                 ))}
               </div>
@@ -81,7 +83,7 @@ export function PriceBoard({ locale, t, content }: { locale: Locale; t: Dictiona
                     onClick={() => setTaste(key)}
                     className="chip bg-cream text-night aria-pressed:bg-night aria-pressed:text-lime"
                   >
-                    {m.tastes[key]}
+                    <Roll>{m.tastes[key]}</Roll>
                   </button>
                 ))}
               </div>
@@ -92,7 +94,7 @@ export function PriceBoard({ locale, t, content }: { locale: Locale; t: Dictiona
 
         <div className="relative mt-10">
           <Garnish bits={AROUND_PRICES} long />
-          <p role="status" className="relative font-bold">
+          <p role="status" className="relative w-fit font-bold">
             {t.formats[base]} · {fill(m.count, { count: list.length })}
           </p>
           <ul className="relative mt-4 grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
@@ -128,7 +130,7 @@ export function PriceBoard({ locale, t, content }: { locale: Locale; t: Dictiona
 
         <div className="relative mt-[clamp(3.5rem,6vw,7rem)]">
           <Garnish bits={AROUND_EXTRAS} />
-          <h2 className="sub relative text-sub1">{m.extras}</h2>
+          <h2 className="sub relative w-fit text-sub1">{m.extras}</h2>
           <ul className="relative mt-6 grid gap-2.5 md:grid-cols-3">
             {content.extras.map((extra) => (
               <li

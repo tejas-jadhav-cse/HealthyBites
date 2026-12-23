@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Outlet, SiteSettings } from "@/content/types";
 import type { Dictionary } from "@/i18n";
 import { type OrderChannel, orderLinks } from "@/lib/order";
+import { Roll } from "./Roll";
 import { Sticker } from "./Sticker";
 
 const CHANNELS: OrderChannel[] = ["zomato", "swiggy", "whatsapp", "call"];
@@ -39,7 +40,7 @@ export function OrderPicker({
                 onClick={() => setSlug(item.slug)}
                 className="chip bg-lime text-night aria-pressed:bg-night aria-pressed:text-lime"
               >
-                {item.name}
+                <Roll>{item.name}</Roll>
               </button>
             ))}
           </div>

@@ -61,10 +61,11 @@ function raiseLines(element: HTMLElement) {
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** How far along an element is: crossing the whole screen, leaving at the top, or coming in at the bottom. */
+// A box taller than the screen counts as in once its top is well up.
 const PROGRESS = {
   through: (box: DOMRect, height: number) => clamp((height - box.top) / (height + box.height)),
   exit: (box: DOMRect) => clamp(-box.top / box.height),
-  enter: (box: DOMRect, height: number) => clamp((height - box.top) / box.height),
+  enter: (box: DOMRect, height: number) => clamp((height - box.top) / Math.min(box.height, height * 0.8)),
 };
 
 /** Only what is on the screen gets measured. */

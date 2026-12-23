@@ -331,19 +331,30 @@
   @apply press;
 }
 
-/* A word that rolls away under the cursor and is followed by itself. */
+/* Words on a button that roll away under the cursor and are followed by themselves (components/ui/Roll.tsx). */
 .roll {
+  --tall: 1.2;
   display: block;
-  height: 1.2em;
+  height: calc(var(--tall) * 1em);
   overflow: clip;
-  line-height: 1.2;
+  line-height: var(--tall);
+  white-space: nowrap;
+}
+/* Room for the signs above and below Devanagari letters. */
+:lang(mr) .roll,
+:lang(hi) .roll {
+  --tall: 1.5;
+}
+/* The label keeps its height: the window only borrows from its padding. */
+.sticker > .roll {
+  margin-block: calc((1 - var(--tall)) * 0.5em);
 }
 .roll > span {
   display: block;
   transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) {
-  :hover > .roll > span {
+  :is(a, button, label):hover .roll > span {
     translate: 0 -100%;
   }
 }
@@ -645,6 +656,62 @@
   }
 }
 
+/* Bowls to drag, throw and tap (components/motion/play.ts). Now and then they wiggle, to say so. */
+[data-toy] {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+[data-toy] > img {
+  border-radius: 50%;
+}
+.toy-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 44;
+  max-width: none;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+.toy-held,
+.toy-held * {
+  cursor: grabbing !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-toy] {
+    cursor: grab;
+  }
+  [data-toy] > img {
+    animation: toy-wiggle 7s ease-in-out infinite;
+    transition: scale 0.35s var(--ease-spring);
+  }
+  [data-toy]:hover > img {
+    scale: 1.12;
+  }
+}
+@keyframes toy-wiggle {
+  0%,
+  88%,
+  100% {
+    rotate: 0deg;
+  }
+  91% {
+    rotate: -14deg;
+  }
+  94% {
+    rotate: 12deg;
+  }
+  97% {
+    rotate: -6deg;
+  }
+}
+
 .garnish-long {
   container: garnish / size;
 }
@@ -664,6 +731,43 @@
 .depth {
   translate: 0 calc((1 - var(--p, 1)) * var(--sink));
   will-change: translate;
+}
+
+/* The plate in the footer (components/layout/SpinPlate.tsx). Its label and the
+   lightning behind it duck away while the plate spins and spring back with the next dish. */
+.spin-bolts {
+  transition: scale 0.6s var(--ease-spring);
+}
+.spin-plate[data-spinning] .spin-bolts {
+  scale: 0.5;
+  transition: scale 0.3s var(--ease-glide);
+}
+.spin-plate {
+  -webkit-tap-highlight-color: transparent;
+}
+.spin-turn {
+  transition: rotate 0.75s var(--ease-spring);
+}
+.spin-label {
+  transition:
+    rotate 0.525s var(--ease-swing),
+    scale 0.6s var(--ease-spring);
+}
+.spin-plate[data-spinning] .spin-label {
+  scale: 0;
+  transition: scale 0.2s var(--ease-glide);
+}
+@media (hover: hover) {
+  .spin-plate:hover:not([data-spinning]) .spin-turn {
+    rotate: 14deg;
+  }
+  .spin-plate:hover:not([data-spinning]) .spin-label {
+    rotate: 2deg;
+    scale: 1.1;
+  }
+  .spin-plate:hover:not([data-spinning]) .spark polygon {
+    scale: 1;
+  }
 }
 
 .coin {

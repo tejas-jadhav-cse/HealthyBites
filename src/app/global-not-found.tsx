@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Roll } from "@/components/ui/Roll";
 import { Title } from "@/components/ui/Title";
 import { en } from "@/i18n/en";
 import { fontVariables } from "./fonts";
@@ -20,7 +21,7 @@ export default function GlobalNotFound() {
           {/* A full load on purpose: this document sits outside the app layout. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/" className="sticker mt-10">
-            {en.notFound.back}
+            <Roll>{en.notFound.back}</Roll>
           </a>
         </main>
       </body>

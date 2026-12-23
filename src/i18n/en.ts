@@ -99,6 +99,9 @@ export const en = {
     sticker: "Partner with us!",
   },
   footer: {
+    spin: "Spin me!",
+    spinAction: "spin the plate",
+    top: "Back to top",
     fssai: "FSSAI licence",
     rights: "Dhanavi’s Healthy Bites® is a registered trademark.",
     mapCredit: "State map: © OpenStreetMap contributors",

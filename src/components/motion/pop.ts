@@ -14,7 +14,7 @@ export function popOnClick() {
   return () => document.removeEventListener("click", onClick);
 }
 
-function pop(x: number, y: number, colours: string[]) {
+export function pop(x: number, y: number, colours: string[]) {
   const burst = document.createElementNS(SVG, "svg");
   burst.setAttribute("class", "click-pop");
   burst.setAttribute("aria-hidden", "true");

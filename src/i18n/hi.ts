@@ -98,6 +98,9 @@ export const hi: Dictionary = {
     sticker: "पार्टनर बनें!",
   },
   footer: {
+    spin: "घुमाओ!",
+    spinAction: "प्लेट घुमाएँ",
+    top: "ऊपर जाएँ",
     fssai: "FSSAI लाइसेंस",
     rights: "Dhanavi’s Healthy Bites® एक पंजीकृत ट्रेडमार्क है.",
     mapCredit: "राज्य का नक्शा: © OpenStreetMap contributors",

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Roll } from "@/components/ui/Roll";
 import type { Locale } from "@/content/types";
 import { type Dictionary, localeNames, localePath, locales, localeShort } from "@/i18n";
 import { barePath } from "@/lib/paths";
@@ -51,7 +52,7 @@ export function LangCircle({ locale, t }: { locale: Locale; t: Dictionary }) {
         }}
         className="press grid size-14 place-items-center rounded-full bg-cream text-base font-bold text-night"
       >
-        {localeShort[locale]}
+        <Roll>{localeShort[locale]}</Roll>
       </button>
       <div
         inert={!open}

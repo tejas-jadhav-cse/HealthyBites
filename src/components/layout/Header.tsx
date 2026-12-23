@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { InstagramIcon } from "@/components/home/Social";
 import { WhatsAppIcon } from "@/components/layout/WhatsAppButton";
+import { Roll } from "@/components/ui/Roll";
 import type { Locale } from "@/content/types";
 import { type Dictionary, localePath } from "@/i18n";
 import { instagramUrl, whatsappUrl } from "@/lib/order";
@@ -96,10 +97,7 @@ export function Header({
               onClick={close}
               className="hidden h-13 items-center rounded-full bg-cream px-7 text-[0.9375rem] font-bold uppercase md:flex"
             >
-              <span className="roll">
-                <span>{t.common.order}</span>
-                <span aria-hidden="true">{t.common.order}</span>
-              </span>
+              <Roll>{t.common.order}</Roll>
             </a>
             <button
               ref={toggle}
@@ -115,7 +113,9 @@ export function Header({
                 <span />
                 <span />
               </span>
-              <span className="hidden md:inline">{t.common.menu}</span>
+              <span className="hidden md:block">
+                <Roll>{t.common.menu}</Roll>
+              </span>
             </button>
           </div>
         </div>

@@ -105,13 +105,14 @@ export function Deck({
         role="group"
         aria-label={label}
         data-ride={ride ? "" : undefined}
-        className={`cursor-grab active:cursor-grabbing ${ride ? "-mr-gutter" : ""}`}
+        className={`cursor-grab touch-pan-y touch-pinch-zoom select-none active:cursor-grabbing ${ride ? "-mr-gutter" : ""}`}
       >
-        <ul className="isolate flex touch-pan-y touch-pinch-zoom select-none">
+        {/* The row slides over whatever stands on its left, so only the cards themselves catch the pointer. */}
+        <ul className="pointer-events-none isolate flex touch-pan-y touch-pinch-zoom">
           {Children.map(children, (child, i) => (
             // Each card lies above the one before it, so a shrinking card always slides underneath.
             <li className={`relative mr-2.5 shrink-0 ${slide}`} style={{ zIndex: i }}>
-              <div className={`h-full origin-[75%_50%] ${ride ? "will-change-[translate,scale,rotate]" : ""}`}>{child}</div>
+              <div className={`pointer-events-auto h-full origin-[75%_50%] ${ride ? "will-change-[translate,scale,rotate]" : ""}`}>{child}</div>
             </li>
           ))}
         </ul>
