@@ -58,9 +58,10 @@ export function Deck({
   return (
     <div className={`min-w-0 ${className}`}>
       <div ref={viewport} role="group" aria-label={label} className="cursor-grab active:cursor-grabbing">
-        <ul className="flex touch-pan-y touch-pinch-zoom select-none">
-          {Children.map(children, (child) => (
-            <li className={`mr-2.5 shrink-0 ${slide}`}>
+        <ul className="isolate flex touch-pan-y touch-pinch-zoom select-none">
+          {Children.map(children, (child, i) => (
+            // Each card lies above the one before it, so a shrinking card always slides underneath.
+            <li className={`relative mr-2.5 shrink-0 ${slide}`} style={{ zIndex: i }}>
               <div className="h-full origin-[75%_50%]">{child}</div>
             </li>
           ))}
