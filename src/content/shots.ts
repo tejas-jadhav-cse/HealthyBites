@@ -13,13 +13,15 @@ export type Shot = {
   poster?: string;
   /** What the picture shows, for people who cannot see it. */
   alt?: string;
+  /** A phone shows only a slice of a wide photo: which one, as an object-position class. */
+  onPhone?: string;
 };
 
 const photo = (label: string): Shot => ({ label, kind: "photo", src: null });
 const video = (label: string): Shot => ({ label, kind: "video", src: null });
 
 export const shots = {
-  // Stand-in made with an AI tool, the one exception to the rule above. Replace it with real footage.
+  // Stand-in made with an AI tool, an exception to the rule above, as is the menu photo. Replace both with real ones.
   hero: {
     ...video("Hero video: chaap on tandoor, 10 s loop"),
     src: "/media/hero.mp4",
@@ -33,7 +35,12 @@ export const shots = {
     video("Team video 4: at the counter, upright, 8 s"),
   ],
   customers: Array.from({ length: 9 }, (_, i) => photo(`Customer photo ${i + 1}: eating or holding chaap`)),
-  menu: photo("Menu photo: a table full of plates, from above"),
+  menu: {
+    ...photo("Menu photo: a table full of plates, from above"),
+    src: "/media/menu.webp",
+    onPhone: "max-md:object-[84%_50%]",
+    alt: "A wooden table full of chaap plates seen from above: tandoori, malai, pudina, makhani, kurkure and cheese, with green chutney, onion rings and rumali roti",
+  },
   plates: [
     photo("Plate photo: malai chaap"),
     photo("Plate photo: tandoori chaap"),

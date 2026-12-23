@@ -58,7 +58,7 @@ export function ShotView({
       sizes={sizes}
       preload={priority}
       fetchPriority={priority ? "high" : undefined}
-      className="object-cover"
+      className={`object-cover ${shot.onPhone ?? ""}`}
       draggable={false}
     />
   );

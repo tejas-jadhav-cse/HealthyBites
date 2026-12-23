@@ -21,7 +21,7 @@ export default async function MenuPage({ params }: PageProps<"/[lang]/menu">) {
   return (
     <>
       <JsonLd data={menuSchema(content, t)} />
-      <PageHero shot={shots.menu} lines={t.menuPage.lines} text={t.menuPage.text} edge="text-lime" />
+      <PageHero shot={shots.menu} lines={t.menuPage.lines} text={t.menuPage.text} edge="text-lime" shade />
       <PriceBoard locale={locale} t={t} content={content} />
       <section className="overflow-x-clip pt-section">
         <Title lines={t.menuPage.photos} size="huge" className="px-5 text-center text-lime" />

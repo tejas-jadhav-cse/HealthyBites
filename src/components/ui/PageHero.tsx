@@ -12,6 +12,7 @@ export function PageHero({
   sticker,
   zigs = false,
   edge,
+  shade = false,
 }: {
   shot: Shot;
   lines: string[];
@@ -21,6 +22,8 @@ export function PageHero({
   zigs?: boolean;
   /** Flames along the bottom, in the colour of the next section (a text-* class). */
   edge?: string;
+  /** Darkens a busy photo, most of all behind the words. */
+  shade?: boolean;
 }) {
   return (
     <section
@@ -29,6 +32,7 @@ export function PageHero({
     >
       <div className="hero-drift absolute inset-0">
         <ShotView shot={shot} priority place={edge ? "above-edge" : "bottom"} />
+        {shade && shot.src ? <div aria-hidden="true" className="hero-shade absolute inset-0" /> : null}
       </div>
       {edge ? <Spikes className={`absolute! inset-x-0 bottom-0 ${edge}`} /> : null}
       <div className="relative w-full">
