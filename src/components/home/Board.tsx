@@ -55,6 +55,7 @@ export function Board({ locale, t, content }: { locale: Locale; t: Dictionary; c
               on={t.reviews.on}
               slide="w-[min(62vw,15rem)] md:w-[22vw] md:max-w-104"
               arrows="bg-lime text-night"
+              ride={0.9}
             >
               {list.map((flavour) => {
                 const price = priceFor(format, flavour);

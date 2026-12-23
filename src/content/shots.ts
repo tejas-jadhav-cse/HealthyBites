@@ -19,7 +19,13 @@ const photo = (label: string): Shot => ({ label, kind: "photo", src: null });
 const video = (label: string): Shot => ({ label, kind: "video", src: null });
 
 export const shots = {
-  hero: video("Hero video: chaap on tandoor, 10 s loop"),
+  // Stand-in made with an AI tool, the one exception to the rule above. Replace it with real footage.
+  hero: {
+    ...video("Hero video: chaap on tandoor, 10 s loop"),
+    src: "/media/hero.mp4",
+    poster: "/media/hero.jpg",
+    alt: "Chaap brushed with marinade, roasted in the tandoor, plated with green chutney and eaten",
+  },
   team: [
     video("Team video 1: at the tandoor, upright, 8 s"),
     video("Team video 2: brushing on marinade, upright, 8 s"),

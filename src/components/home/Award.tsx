@@ -51,6 +51,7 @@ export function Award({ t, content }: { t: Dictionary; content: SiteContent }) {
             className="px-gutter"
             slide="w-[min(78vw,20rem)] md:w-[clamp(19rem,25vw,30rem)]"
             arrows="bg-lime text-night"
+            ride={0.9}
           >
             {content.reviews.map((review) => (
               <figure key={review.slug} className="flex h-full flex-col justify-between gap-8 rounded-card bg-lime p-7 text-night md:p-8">
