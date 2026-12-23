@@ -31,7 +31,7 @@ export default async function OpenGraphImage() {
         padding: "56px 64px",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", fontSize: 80, lineHeight: 0.94 }}>
+      <div style={{ display: "flex", flexDirection: "column", fontSize: 70, lineHeight: 0.94 }}>
         {en.hero.lines.map((line) => (
           <span key={line}>{line}</span>
         ))}
@@ -39,7 +39,7 @@ export default async function OpenGraphImage() {
       </div>
       <div style={{ display: "flex", borderRadius: 32, background: p.cream, padding: 28 }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- drawn into a picture, not a page */}
-        <img src={`data:image/png;base64,${logoFile.toString("base64")}`} width={logo.width * 0.29} height={logo.height * 0.29} alt="" />
+        <img src={`data:image/png;base64,${logoFile.toString("base64")}`} width={logo.width * 0.26} height={logo.height * 0.26} alt="" />
       </div>
     </div>,
     { ...size, fonts: [{ name: "Bowlby", data: font, style: "normal", weight: 400 }] },
