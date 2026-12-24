@@ -824,9 +824,12 @@
   }
 }
 
+.rating-star {
+  --star: clamp(9.5rem, 27vw, 30rem);
+}
 .coin {
   transform-style: preserve-3d;
-  transform: rotateX(6deg) rotateY(calc((var(--p, 0.5) - 0.5) * 620deg));
+  transform: rotateX(calc(6deg + var(--lean-x, 0deg))) rotateY(calc((var(--p, 0.5) - 0.5) * 620deg + var(--spin, 0deg) + var(--lean-y, 0deg)));
 }
 .coin > * {
   position: absolute;

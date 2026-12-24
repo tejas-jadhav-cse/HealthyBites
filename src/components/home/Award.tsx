@@ -3,11 +3,9 @@ import { Sticker } from "@/components/ui/Sticker";
 import { Title } from "@/components/ui/Title";
 import type { SiteContent } from "@/content/types";
 import { type Dictionary, fill } from "@/i18n";
+import { RatingStar } from "./RatingStar";
 
-const BURST =
-  "200 0 236 62 292 18 300 88 368 66 346 132 416 150 362 200 416 250 346 268 368 334 300 312 292 382 236 338 200 400 164 338 108 382 100 312 32 334 54 268 -16 250 38 200 -16 150 54 132 32 66 100 88 108 18 164 62";
-
-/** The Google rating as a big solid badge that turns as you scroll past, then the reviews behind it. */
+/** The Google rating as a big solid star that turns as you scroll past, then the reviews behind it. */
 export function Award({ t, content }: { t: Dictionary; content: SiteContent }) {
   const { rating } = content.settings;
   const listing = content.outlets.find((outlet) => outlet.mapUrl)?.mapUrl;
@@ -19,24 +17,11 @@ export function Award({ t, content }: { t: Dictionary; content: SiteContent }) {
     <section className="overflow-x-clip pb-section">
       <div data-progress="through" className="relative px-5 text-center">
         <Title lines={t.award.lines} size="award" className="text-lime" />
-        <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-[clamp(8.5rem,25vw,28rem)] -translate-1/2 [perspective:1100px]">
-          <div className="coin size-full">
-            {/* The thickness: the same shape, stacked. */}
-            {[-18, -13, -8, -3, 3, 8, 13, 18].map((z) => (
-              <Burst key={z} className="text-maroon" style={{ transform: `translateZ(${z}px)` }} />
-            ))}
-            {[0, 180].map((turn) => (
-              <div key={turn} style={{ transform: `rotateY(${turn}deg) translateZ(19px)` }} className="backface-hidden">
-                <Burst className="absolute inset-0 text-yellow" />
-                <div className="absolute inset-0 grid content-center justify-items-center text-maroon">
-                  <span className="sub text-[clamp(3.1rem,9.4vw,10.5rem)] leading-[0.95]!">{value}</span>
-                  <span className="label text-[clamp(0.5625rem,1.1vw,1.25rem)]!">{t.award.on}</span>
-                  <span className="label text-[clamp(0.5625rem,1.1vw,1.25rem)]!">{fill(t.intro.reviews, { count })}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <RatingStar>
+          <span className="sub text-[clamp(2.75rem,8vw,9rem)] leading-[0.95]!">{value}</span>
+          <span className="label text-[clamp(0.5rem,0.95vw,1.1rem)]!">{t.award.on}</span>
+          <span className="label text-[clamp(0.5rem,0.95vw,1.1rem)]!">{fill(t.intro.reviews, { count })}</span>
+        </RatingStar>
       </div>
       <p data-reveal="text" className="mx-auto mt-12 max-w-[24em] px-5 text-center text-[clamp(1.0625rem,1.4vw,1.625rem)] text-balance md:mt-[4vw]">
         {fill(t.award.text, { value, count })}
@@ -79,13 +64,5 @@ export function Award({ t, content }: { t: Dictionary; content: SiteContent }) {
         </div>
       ) : null}
     </section>
-  );
-}
-
-function Burst({ className, style }: { className: string; style?: React.CSSProperties }) {
-  return (
-    <svg viewBox="-18 -2 436 404" className={className} style={style} fill="currentColor">
-      <polygon points={BURST} />
-    </svg>
   );
 }
