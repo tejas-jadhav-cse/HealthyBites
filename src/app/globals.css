@@ -836,6 +836,47 @@
   }
 }
 
+/* ------------------------------------------------------------------ cursor */
+/* A little chilli that points with its tip. It winks over anything to press, laughs over anything to drag
+   and shouts while it carries something. Its embers are components/motion/cursor.ts.
+   Typing fields keep the usual text cursor. */
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    --cursor-press: url("/cursors/chilli-press.svg") 2 2, pointer;
+    --cursor-held: url("/cursors/chilli-held.svg") 2 2, grabbing;
+    cursor: url("/cursors/chilli.svg") 2 2, auto;
+  }
+  a,
+  button,
+  label:has(input) {
+    cursor: var(--cursor-press);
+  }
+  button:disabled {
+    cursor: inherit;
+  }
+  .cursor-grab,
+  [data-toy],
+  .toy-ghost {
+    cursor: url("/cursors/chilli-grab.svg") 2 2, grab;
+  }
+  .cursor-grab:active {
+    cursor: var(--cursor-held);
+  }
+  .toy-held,
+  .toy-held * {
+    cursor: var(--cursor-held) !important;
+  }
+}
+
+.cursor-ember {
+  position: fixed;
+  z-index: 69;
+  width: 0.8rem;
+  height: 1.04rem;
+  pointer-events: none;
+}
+
 /* ------------------------------------------------------------- calm version */
 
 @media (prefers-reduced-motion: reduce) {

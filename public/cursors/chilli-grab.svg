@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+<path d="M32 32q5 1.500 7.500 7" fill="none" stroke="#f8eedb" stroke-width="8" stroke-linecap="round"/><path d="M3 3C15 3.500 30 8 35 19.500C38.500 28 30.500 36.500 22 33.500C10 29 4 15 3 3Z" fill="none" stroke="#f8eedb" stroke-width="5" stroke-linejoin="round"/>
+<path d="M32 32q5 1.500 7.500 7" fill="none" stroke="#0f2a1a" stroke-width="5.600" stroke-linecap="round"/><path d="M32 32q5 1.500 7.500 7" fill="none" stroke="#d0d651" stroke-width="2.600" stroke-linecap="round"/>
+<path d="M3 3C15 3.500 30 8 35 19.500C38.500 28 30.500 36.500 22 33.500C10 29 4 15 3 3Z" fill="#e6473c" stroke="#0f2a1a" stroke-width="2.200" stroke-linejoin="round"/>
+<path d="M22 33.500q.5-3 3.500-2.500q.8-3 4-2.800q-.2-3.300 2.600-4q-.7-3 2.900-4.700C38.500 28 30.500 36.500 22 33.500Z" fill="#d0d651" stroke="#0f2a1a" stroke-width="1.800" stroke-linejoin="round"/>
+<path d="M9 7.500q6 1 10.500 3.500" fill="none" stroke="#f8eedb" stroke-width="1.800" stroke-linecap="round" opacity=".8"/>
+<circle cx="15.700" cy="23.600" r="1.500" fill="#fac73c" opacity=".9"/><circle cx="29.600" cy="21.800" r="1.500" fill="#fac73c" opacity=".9"/>
+<path d="M16.600 21q1.800-3 4.600-1.100M25 19.400q1.800-3 4.600-1.100" fill="none" stroke="#0f2a1a" stroke-width="1.800" stroke-linecap="round"/><path d="M21 23.700q3 .6 5.700-1q.3 4.600-2.700 4.800q-2.600 0-3-3.800Z" fill="#0f2a1a"/>
+</svg>
