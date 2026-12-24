@@ -787,6 +787,21 @@
   translate: calc(var(--shift, 0) * 1%) 0;
   transition: translate 0.75s var(--ease-spring);
 }
+/* The lightning beside them springs along: as far as a picture would, and it grows when pointed at. */
+.crew-bolt {
+  transition:
+    scale 0.75s var(--ease-spring),
+    rotate 0.75s var(--ease-spring);
+}
+.crew-bolt-slide {
+  translate: calc(var(--shift, 0) * 0.15vw) 0;
+  transition: translate 0.75s var(--ease-spring);
+}
+.crew-bolt[data-on] {
+  rotate: -6deg;
+  scale: 1.2;
+}
+
 .crew-sound {
   transition:
     opacity 0.3s var(--ease-swing),

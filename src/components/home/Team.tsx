@@ -9,7 +9,15 @@ import type { Dictionary } from "@/i18n";
 
 const TURNS = ["-rotate-9 z-4", "z-3", "rotate-8 -translate-y-2.5 z-2", "-rotate-5 translate-y-2.5 z-1"];
 
-/** Four upright videos, leaning on each other. Point at one: it grows and the rest step aside. */
+/** The lightning on both sides. It counts as the pictures before the first (-1) and after the last (4). */
+const BOLTS = [
+  { shape: "a", side: -1, origin: "100% 60%", at: "top-[2%] right-full w-[8.5vw] translate-x-[1vw]" },
+  { shape: "c", side: -1, origin: "100% 0", wait: "0.3s", at: "top-[34%] right-full w-[12.5vw] translate-x-[1vw]" },
+  { shape: "b", side: 4, origin: "0 60%", at: "top-[-4%] left-full w-[9.5vw]" },
+  { shape: "d", side: 4, origin: "0 0", wait: "0.3s", at: "top-[34%] left-full w-[8.5vw]" },
+] as const;
+
+/** Four upright videos, leaning on each other. Point at one, or at the lightning: it grows and the rest step aside. */
 export function Team({ t, names }: { t: Dictionary; names: string[] | null }) {
   const [on, setOn] = useState<number | null>(null);
   /** Next door moves half a card, the one after a quarter, the last a sixth. */
@@ -22,10 +30,20 @@ export function Team({ t, names }: { t: Dictionary; names: string[] | null }) {
         className="relative mx-auto grid max-w-66 gap-16 md:max-w-none md:grid-cols-4 md:gap-0 lg:max-w-[59vw]"
         onPointerLeave={() => setOn(null)}
       >
-        <Zig shape="a" origin="100% 60%" className="top-[2%] right-full w-[8.5vw] -translate-x-[-1vw] text-lime max-md:hidden" />
-        <Zig shape="c" origin="100% 0" wait="0.3s" className="top-[34%] right-full w-[12.5vw] translate-x-[1vw] text-lime max-md:hidden" />
-        <Zig shape="b" origin="0 60%" className="top-[-4%] left-full w-[9.5vw] text-lime max-md:hidden" />
-        <Zig shape="d" origin="0 0" wait="0.3s" className="top-[34%] left-full w-[8.5vw] text-lime max-md:hidden" />
+        {BOLTS.map(({ shape, side, origin, at, ...rest }) => (
+          <li
+            key={shape}
+            aria-hidden="true"
+            data-on={on === side || undefined}
+            onPointerEnter={(event) => event.pointerType === "mouse" && setOn(side)}
+            className={`crew-bolt absolute text-lime max-md:hidden ${at}`}
+            style={{ "--shift": shift(side), transformOrigin: origin } as CSSProperties}
+          >
+            <div className="crew-bolt-slide">
+              <Zig shape={shape} origin={origin} className="relative! w-full" {...rest} />
+            </div>
+          </li>
+        ))}
         {shots.team.map((shot, i) => (
           <li
             key={shot.label}
