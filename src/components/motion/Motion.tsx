@@ -7,6 +7,7 @@ import { chilliCursor } from "./cursor";
 import { followScroll } from "./engine";
 import { playWithBowls } from "./play";
 import { popOnClick } from "./pop";
+import { steamOnSelect } from "./steam";
 import { rollOnTap } from "./tap";
 
 declare global {
@@ -16,7 +17,7 @@ declare global {
   }
 }
 
-/** Starts what runs on every page: scroll listener, ticker, smooth wheel, click sparks, rolling words, bowls to play with, the cursor. The reveals are in engine.ts. */
+/** Starts what runs on every page: scroll listener, ticker, smooth wheel, click sparks, rolling words, bowls to play with, the cursor, steam. The reveals are in engine.ts. */
 export function Motion() {
   const pathname = usePathname();
 
@@ -25,7 +26,7 @@ export function Motion() {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const stopTicker = calm ? undefined : steerTicker();
     const stopSmooth = calm ? undefined : smoothWheel();
-    const stopFun = calm ? [] : [popOnClick(), rollOnTap(), playWithBowls(), chilliCursor()];
+    const stopFun = calm ? [] : [popOnClick(), rollOnTap(), playWithBowls(), chilliCursor(), steamOnSelect()];
     const stopSettling = settle();
     const stopFollowing = followScroll();
     return () => {
