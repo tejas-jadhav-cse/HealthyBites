@@ -28,7 +28,7 @@ export function PageHero({
   return (
     <section
       data-progress="exit"
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-56 pb-24 text-center text-cream md:pt-40 md:pb-14"
+      className="hero-play relative flex min-h-svh flex-col items-center justify-center overflow-clip px-5 pt-56 pb-24 text-center text-cream md:pt-40 md:pb-14"
     >
       <div className="hero-drift absolute inset-0">
         <ShotView shot={shot} priority place={edge ? "above-edge" : "bottom"} />

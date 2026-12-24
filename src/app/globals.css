@@ -620,8 +620,62 @@
 }
 
 /* --p runs from 0 to 1 while the element crosses the screen (Motion.tsx). */
+/* ---- hero: every layer has its own depth. --mx and --my follow the mouse (motion/lean.ts), --p the scroll. */
 .hero-drift {
-  translate: 0 calc(var(--p, 0) * 20%);
+  translate: calc(var(--mx, 0) * -1vw) calc(var(--p, 0) * 20% + var(--my, 0) * -0.8vw);
+  /* A little larger than the frame, so leaning never shows an edge. */
+  scale: 1.05;
+}
+/* The lines of the headline lean apart, and slide off to opposite sides as you leave. */
+.hero-play h1 .mask {
+  --way: -1;
+  --slide: 13vw; /* long lines have little room on a phone */
+  translate: calc(var(--mx, 0) * var(--lean, 0.7vw) + var(--p, 0) * var(--way) * var(--slide)) calc(var(--my, 0) * var(--lean, 0.7vw) * 0.6);
+}
+@media (min-width: 48rem) {
+  .hero-play h1 .mask {
+    --slide: 34vw;
+  }
+}
+.hero-play h1 .mask:nth-child(2) {
+  --way: 1;
+  --lean: 1.3vw;
+}
+.hero-play h1 .mask:nth-child(3) {
+  --lean: 1.9vw;
+}
+/* The lightning is nearest: it moves most, twists, and flies off to its own corner. */
+.hero-play [data-reveal="zig"] {
+  translate: calc(var(--mx, 0) * var(--near) + var(--p, 0) * var(--fly-x)) calc(var(--my, 0) * var(--near) * 0.8 + var(--p, 0) * var(--fly-y));
+  transform: rotate(calc(var(--mx, 0) * var(--twist) + var(--p, 0) * var(--twist) * 7));
+}
+.hero-play [data-reveal="zig"]:nth-of-type(1) {
+  --near: 3.2vw;
+  --twist: 7deg;
+  --fly-x: -34vw;
+  --fly-y: -30vh;
+}
+.hero-play [data-reveal="zig"]:nth-of-type(2) {
+  --near: -2.4vw;
+  --twist: -8deg;
+  --fly-x: 34vw;
+  --fly-y: -36vh;
+}
+.hero-play [data-reveal="zig"]:nth-of-type(3) {
+  --near: -2.8vw;
+  --twist: -6deg;
+  --fly-x: -40vw;
+  --fly-y: 26vh;
+}
+.hero-play [data-reveal="zig"]:nth-of-type(4) {
+  --near: 3.6vw;
+  --twist: 8deg;
+  --fly-x: 40vw;
+  --fly-y: 20vh;
+}
+/* The button swims against the headline. */
+.hero-play [data-reveal="pop"] {
+  translate: calc(var(--mx, 0) * -1.6vw) calc(var(--my, 0) * -1.2vw + var(--p, 0) * 14vh);
 }
 
 /* The wheel of plates on the menu page (components/menu/PlateWheel.tsx). --r is its radius. Its top half
@@ -925,10 +979,12 @@
   }
 
   .hero-drift,
+  .hero-play h1 .mask,
   .depth {
     translate: none;
   }
-  .coin {
+  .coin,
+  .hero-play [data-reveal="zig"] {
     transform: none;
   }
   .sticker:hover {
