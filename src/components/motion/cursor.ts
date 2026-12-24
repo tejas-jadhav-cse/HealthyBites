@@ -3,7 +3,7 @@ const SVG = "http://www.w3.org/2000/svg";
 const EVERY = 38;
 const LASTS = 620;
 /** From the tip of the chilli, which points, to the end of its stem. */
-const STEM = 38;
+const STEM = 29;
 
 /**
  * Embers that fly off the stem of the chilli as it moves. The chilli itself is a real cursor (see "cursor"

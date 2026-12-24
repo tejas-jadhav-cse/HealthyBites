@@ -872,8 +872,8 @@
 .cursor-ember {
   position: fixed;
   z-index: 69;
-  width: 0.8rem;
-  height: 1.04rem;
+  width: 0.65rem;
+  height: 0.845rem;
   pointer-events: none;
 }
 
